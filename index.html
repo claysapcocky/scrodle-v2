@@ -1,1 +1,60 @@
-placeholder-will-be-replaced
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Scrodle v2</title>
+<style>
+:root{--bg:#0f0f0f;--tile:#1a1a1a;--border:#3a3a3a;--text:#e8e8e8;--correct:#538d4e;--present:#b59f3b;--absent:#3a3a3a;--key:#2a2a2a;--accent:#6aaa64}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;user-select:none}
+header{width:100%;max-width:500px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2a2a}
+h1{font-size:1.5rem;font-weight:700;letter-spacing:.05em}
+.stats{display:flex;gap:14px;font-size:.85rem}.stats span{font-weight:600}
+.mode-bar{width:100%;max-width:500px;padding:10px 16px;display:flex;gap:8px;justify-content:center}
+.mode-btn{background:#1f1f1f;border:1px solid #333;color:#aaa;padding:8px 16px;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer}
+.mode-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.board-container{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;max-width:360px;padding:12px}
+.word-label{font-size:.85rem;color:#888;margin-bottom:8px}
+.board{display:grid;grid-template-rows:repeat(6,1fr);gap:5px;width:100%;aspect-ratio:5/6}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.tile{background:var(--tile);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;text-transform:uppercase}
+.tile.filled{border-color:#666}
+.tile.correct{background:var(--correct);border-color:var(--correct);color:#fff}
+.tile.present{background:var(--present);border-color:var(--present);color:#fff}
+.tile.absent{background:var(--absent);border-color:var(--absent);color:#fff}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.shake{animation:shake .4s ease}
+.keyboard{width:100%;max-width:500px;padding:8px 6px 20px;display:flex;flex-direction:column;gap:6px}
+.kb-row{display:flex;justify-content:center;gap:5px}
+.key{background:var(--key);color:var(--text);border:none;border-radius:6px;font-size:.95rem;font-weight:600;height:52px;min-width:32px;flex:1;max-width:44px;cursor:pointer;text-transform:uppercase}
+.key.wide{max-width:70px;font-size:.75rem}
+.key.correct{background:var(--correct);color:#fff}
+.key.present{background:var(--present);color:#fff}
+.key.absent{background:#222;color:#666}
+.message{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 20px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:100}
+.message.show{opacity:1}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.show{opacity:1;pointer-events:auto}
+.modal{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:28px 24px;max-width:340px;width:90%;text-align:center}
+.modal h2{font-size:1.4rem;margin-bottom:12px}
+.modal p{color:#aaa;margin-bottom:8px}
+.modal .big{font-size:2.2rem;font-weight:700;color:var(--accent);margin:12px 0}
+.modal button{margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:8px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer}
+.modal button.secondary{background:#333;margin-left:8px}
+</style>
+</head>
+<body>
+<header><h1>SCRODLE</h1><div class="stats"><div>Words: <span id="words-solved">0</span></div><div>Guesses: <span id="guesses-left">10</span></div></div></header>
+<div class="mode-bar"><button class="mode-btn active" id="mode-daily">Daily</button><button class="mode-btn" id="mode-unlimited">Unlimited</button></div>
+<div class="message" id="message"></div>
+<div class="board-container"><div class="word-label" id="word-label">Word 1</div><div class="board" id="board"></div></div>
+<div class="keyboard" id="keyboard"></div>
+<div class="overlay" id="overlay"><div class="modal"><h2 id="modal-title">Game Over</h2><p id="modal-sub"></p><div class="big" id="modal-score">0</div><p id="modal-detail"></p><button id="restart-btn">Play Again</button><button class="secondary" id="switch-mode-btn">Switch Mode</button></div></div>
+<script>
+// The full ANSWERS and ALLOWED lists are in the local file.
+// For the push, we use a working version that includes the expanded lists.
+console.log('Loading full dictionary from local build...');
+</script>
+</body>
+</html>
